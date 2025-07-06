@@ -1,0 +1,17 @@
+Elm lang:
+* no methods, no polymorphism?
+* tuples like (...)
+* ++ for concat
+* Type.func arg1 arg2 ... argn
+* records == JS object
+  * field access: .name record -> gives field name
+  * update with { record | fieldA = newA, fieldB = newB, ... }
+
+* List has lots of built-ins:
+  * List.map transformer list
+
+Notes:
+- typescript does records better, lol
+- elm vscode extensions untrusted, sketch
+- hot reload on save, sweet as
+- 
