@@ -1,3 +1,9 @@
+Links:
+- https://elmprogramming.com/
+- https://package.elm-lang.org/packages/mdgriffith/elm-ui/latest/
+- https://guide.elm-lang.org/
+- 
+
 Elm lang:
 * no methods, no polymorphism?
 * tuples like (...)
@@ -10,8 +16,34 @@ Elm lang:
 * List has lots of built-ins:
   * List.map transformer list
 
-Notes:
+Elm:
 - typescript does records better, lol
 - elm vscode extensions untrusted, sketch
 - hot reload on save, sweet as
-- 
+- vscode integration better than expected
+- Elm wants to be lisp so bad... it's so close
+- for a web-first language they sure make it fucking hard to render html
+- needs varargs lol
+- partial application and pattern matching, yay
+- type variables kinda like poor man's generics
+- |> oh it's this guy again
+- module system has clean export of symbols
+  - special Main module by default; special main = <...> for entry point
+  - import X [as Y] -- everything accessible via X.z [Y.z]
+  - import X exposing (a, b, c) -- use a, b, c directly, or X.[a-c]
+  - exposing (..) -- dump all that shit into top-level hell yeah
+- Cmd/Sub are your interface to the runtime, which handles async, browser stuff, HTTP, etc. 
+- nesting function calls is horrible because half the time braces are treated as a tuple?!
+
+Elm Land:
+- routing by automagic wiring of modules to urls
+- Elm says resist the urge to build components, Elm Land says make lots of them?
+- so much pain working around Elm's lack of default arguments
+  - settings pattern, bleh
+  - this 100+ line monstrousity would be literally 10 lines of kotlin, lol
+    https://elm.land/concepts/components.html#defining-the-component-1
+- hot reload nice but flaky if you rapid fire it
+
+Elm UI:
+- layout management (no html or css... hmm)
+  - might need theming, component libraries, etc. to make this sane
