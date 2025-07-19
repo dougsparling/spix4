@@ -23,7 +23,7 @@ type alias Model =
 init : () -> ( Model, Effect Msg )
 init =
     \_ ->
-        ( [ "first!!" ], Effect.none )
+        ( [ "awaiting" ], Effect.none )
 
 
 update : Msg -> Model -> ( Model, Effect Msg )
