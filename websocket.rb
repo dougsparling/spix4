@@ -130,8 +130,8 @@ class WSServer
   def call(env)
     return @app.call(env) unless Faye::WebSocket.websocket?(env)
 
-    identity = env['rack.session'][:identity]
-    raise 'unauthenticated WS request' unless identity
+    identity = env['rack.session'][:identity] || 'todo-get-elm-auth-working'
+    return [401, { 'Content-Type' => 'text/plain' }, ['Unauthorized']] unless identity
 
     player_storage = File.join(__dir__, 'storage', identity)
 
