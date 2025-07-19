@@ -43,7 +43,16 @@ Elm Land:
   - this 100+ line monstrousity would be literally 10 lines of kotlin, lol
     https://elm.land/concepts/components.html#defining-the-component-1
 - hot reload nice but flaky if you rapid fire it
+- `elm-land customize` is basically just a giant copy+paste? how hard is it to just build an extensible API
+- 
 
 Elm UI:
 - layout management (no html or css... hmm)
   - might need theming, component libraries, etc. to make this sane
+
+Terms:
+- port -> function that is called by javascript, or JS can subscribe to
+  app.ports.<name>.send
+  app.ports.<name>.subscribe(function(thing) { ... })
+
+- command -> message that can escape the sandbox/program/page
