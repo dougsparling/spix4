@@ -1,4 +1,4 @@
-module Shared.Msg exposing (Msg(..))
+module Shared.Msg exposing (..)
 
 {-| -}
 
@@ -16,4 +16,11 @@ type Msg
 
 
 type EventType
-    = Line String
+    = Line LineData
+    | Blank
+
+
+type alias LineData =
+    { text : String
+    , color : String
+    }

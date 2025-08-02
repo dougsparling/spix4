@@ -17,7 +17,6 @@ export const onReady = ({ app, env }) => {
 const websocketUrl = `${window.location.protocol === 'https:' ? 'wss' : 'ws'}://${window.location.hostname}:3000`;
 
 function connectWebSocket(msgHandler) {
-    console.log("connectWebSocket: " + websocketUrl)
     const websocket = new WebSocket(websocketUrl);
     let reconnectHandler = null;
 
