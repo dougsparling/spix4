@@ -1,46 +1,45 @@
 module Pages.Home_ exposing (Model, Msg, page)
 
--- import Browser
-
 import Effect exposing (Effect)
-import Html exposing (Html, ul)
+import Html exposing (Html, li)
 import Page exposing (Page)
 import Route exposing (Route)
-import Shared
+import Shared exposing (Model)
+import Shared.Msg
 import View exposing (View)
 
 
-
--- import Route
--- import View exposing (View)
--- main = Browser.sandbox { init = init, update = update, view = view }
-
-
 type alias Model =
-    List String
+    Shared.Model
 
 
-init : () -> ( Model, Effect Msg )
-init =
-    \_ ->
-        ( [ "awaiting" ], Effect.none )
+init : Shared.Model -> ( Model, Effect Msg )
+init sharedModel =
+    Debug.log "init called with" sharedModel
+        |> (\_ -> ( sharedModel, Effect.none ))
 
 
 update : Msg -> Model -> ( Model, Effect Msg )
 update msg model =
     case msg of
-        -- TODO
         Receive item ->
-            ( model ++ [ item ], Effect.none )
+            ( model, Effect.none )
 
 
 view : Model -> View Msg
 view model =
     let
         items =
-            List.map (\item -> Html.li [] [ Html.text item ]) model
+            List.map
+                (\event ->
+                    case event of
+                        Shared.Msg.Line lineData ->
+                            li [] [ Html.text lineData.text ]
 
-        -- [ Html.text "test" ]
+                        Shared.Msg.Blank ->
+                            li [] [ Html.text "" ]
+                )
+                model.events
     in
     { title = "Work god damn you"
     , body = items
@@ -52,10 +51,13 @@ type Msg
 
 
 page : Shared.Model -> Route () -> Page Model Msg
-page _ _ =
-    Page.new
-        { init = init
-        , update = update
-        , view = view
-        , subscriptions = \_ -> Sub.none
-        }
+page sharedModel _ =
+    Debug.log "page called with sharedModel" sharedModel
+        |> (\_ ->
+                Page.new
+                    { init = \_ -> init sharedModel
+                    , update = update
+                    , view = view
+                    , subscriptions = \_ -> Sub.none
+                    }
+           )

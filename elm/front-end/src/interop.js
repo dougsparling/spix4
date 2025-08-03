@@ -34,7 +34,7 @@ function connectWebSocket(msgHandler) {
     websocket.onclose = (event) => {
         console.log('WebSocket Disconnected:', event.code, event.reason);
         if (reconnectHandler !== null) {
-            reconnectHandler = setInterval(connectWebSocket, 3000);
+            reconnectHandler = setInterval(connectWebSocket, 3000, msgHandler);
         }
     };
 

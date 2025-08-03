@@ -44,7 +44,7 @@ type alias Model =
 
 init : Result Json.Decode.Error Flags -> Route () -> ( Model, Effect Msg )
 init flagsResult route =
-    ( {}
+    ( { events = [] }
     , Effect.none
     )
 
@@ -65,9 +65,9 @@ update route msg model =
             , Effect.none
             )
 
-        -- TODO: handle event types
-        Shared.Msg.Event _ ->
-            ( model
+        -- Handle event types by adding them to the events list
+        Shared.Msg.Event event ->
+            ( { model | events = model.events ++ [ event ] }
             , Effect.none
             )
 
