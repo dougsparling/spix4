@@ -133,6 +133,9 @@ decodeEventType =
                     "pause" ->
                         Json.Decode.succeed Shared.Msg.Pause
 
+                    "blank" ->
+                        Json.Decode.succeed Shared.Msg.Blank
+
                     _ ->
                         Json.Decode.fail ("Unknown event type: " ++ type_)
             )

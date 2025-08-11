@@ -11,12 +11,15 @@ export const onReady = ({ app, env }) => {
                 case 'wsSendLine':
                     if (websocket !== null) {
                         websocket.send(data);
+                        console.log("sent", data, "to websocket")
                     }
+                    break;
                 default:
-                    console.log("unknown outgoing message: ", tag, data)
+                    console.log("unknown outgoing message:", tag, data)
+                    break;
                     
             }
-            console.log(tag, data)
+            
         });
 
         // JS -> Elm

@@ -28,16 +28,14 @@ class SceneOwner
     @window.refresh
   end
 
-  def transition_to(next_scene)
+  def transition_to(*next_scenes)
     @scenes = []
-    proceed_to next_scene
+    next_scenes.each { |scene| proceed_to scene }
   end
 
   def replace_to(*next_scenes)
     finish_scene
-    next_scenes.each do |scene|
-      proceed_to scene
-    end
+    next_scenes.each { |scene| proceed_to scene }
   end
 
   def proceed_to(next_scene, *)

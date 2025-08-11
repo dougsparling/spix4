@@ -135,7 +135,7 @@ class Tavern < Scene
     para 'You find yourself inside a former sports bar -- broken televisions and torn pendants hang limply on the walls.'
 
     if intro
-      para 'The regulars turn toward the commotion just to time to see the bruiser hit the ground, and collectivity murmur amongst themselves before turning back to their drinks.'
+      para 'The regulars turn toward the commotion just to time to see the bruiser hit the ground, and collectively murmur amongst themselves before turning back to their drinks.'
       para "The bartender's eyes flick between you and the man on the floor a few times."
       dialogue 'Bartender', 'Uhh, can I help you with something?'
     else
@@ -287,7 +287,7 @@ class Dylan < Scene
         line 'Speak to Dylan when you have obtained enough experience to level up', color: :secondary
         pause
 
-        dialogue 'Dylan', "And finally, I'll tell the people here to tolerate your presence, but cause trouble and you'll end up face down on whatever road you came in on."
+        dialogue 'Dylan', "And finally, I'll tell the people here to tolerate your presence, but cause trouble and you'll end up face down on the same road you came in on."
 
         para 'You nod, satisfied both at having finally extracted some useful information and at the chance to start cracking skulls again.'
 

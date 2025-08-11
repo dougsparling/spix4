@@ -34,7 +34,9 @@ Elm:
   - exposing (..) -- dump all that shit into top-level hell yeah
 - Cmd/Sub are your interface to the runtime, which handles async, browser stuff, HTTP, etc. 
 - nesting function calls is horrible because half the time braces are treated as a tuple?!
-- JSON decoder is trash, doesn't help with mixing up field names
+- JSON decoder is trash, doesn't help with mixing up field names, so much boilerplate
+- subscription needs a flatMap
+- 
 
 Elm Land:
 - routing by automagic wiring of modules to urls
