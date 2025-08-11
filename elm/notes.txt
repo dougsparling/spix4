@@ -34,10 +34,14 @@ Elm:
   - exposing (..) -- dump all that shit into top-level hell yeah
 - Cmd/Sub are your interface to the runtime, which handles async, browser stuff, HTTP, etc. 
 - nesting function calls is horrible because half the time braces are treated as a tuple?!
+- JSON decoder is trash, doesn't help with mixing up field names
 
 Elm Land:
 - routing by automagic wiring of modules to urls
+  - nested dirs -> nested url
+  - trailing underscore -> param
 - Elm says resist the urge to build components, Elm Land says make lots of them?
+  - if you have them, make them stateless (more like templates than proper component)
 - so much pain working around Elm's lack of default arguments
   - settings pattern, bleh
   - this 100+ line monstrousity would be literally 10 lines of kotlin, lol

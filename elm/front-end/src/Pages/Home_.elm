@@ -82,6 +82,9 @@ view model =
                         Shared.Msg.Choices choices ->
                             li [] (List.map (\choice -> Html.button [ onClick (Choose choice.key) ] [ Html.text choice.text ]) choices)
 
+                        Shared.Msg.Dialogue dialogue ->
+                            li [] [ Html.text ("" ++ dialogue.name ++ ": " ++ dialogue.text) ]
+
                         Shared.Msg.Blank ->
                             -- TODO: need to clear the screen, maybe handle in model update
                             li [] [ Html.text "" ]

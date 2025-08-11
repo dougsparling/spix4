@@ -18,6 +18,7 @@ type Msg
 type EventType
     = Line LineData
     | Choices ChoiceData
+    | Dialogue DialogueData
     | Blank
     | Unsupported
 
@@ -25,6 +26,12 @@ type EventType
 type alias LineData =
     { text : String
     , color : String
+    }
+
+
+type alias DialogueData =
+    { name : String
+    , text : String
     }
 
 
