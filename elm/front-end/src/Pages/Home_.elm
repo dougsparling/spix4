@@ -30,7 +30,34 @@ update msg model =
             ( { events = model.events ++ [ item ] }, Effect.none )
 
         Choose choice ->
-            ( model, Effect.wsSendLine choice )
+            ( { events = commitChoice model.events choice }, Effect.wsSendLine choice )
+
+
+commitChoice : List EventType -> String -> List EventType
+commitChoice before choice =
+    List.map
+        (\event ->
+            case event of
+                Shared.Msg.Choices choices ->
+                    Line
+                        { text =
+                            List.foldl
+                                (\c acc ->
+                                    if c.key == choice then
+                                        c.text
+
+                                    else
+                                        acc
+                                )
+                                ""
+                                choices
+                        , color = "secondary"
+                        }
+
+                _ ->
+                    event
+        )
+        before
 
 
 view : Model -> View Msg
