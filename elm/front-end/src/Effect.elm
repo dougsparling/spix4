@@ -108,13 +108,6 @@ receiveEventType =
         )
 
 
-decodeLineData : Json.Decode.Decoder Shared.Msg.LineData
-decodeLineData =
-    Json.Decode.map2 Shared.Msg.LineData
-        (Json.Decode.field "text" Json.Decode.string)
-        (Json.Decode.field "color" Json.Decode.string)
-
-
 decodeEventType : Json.Decode.Decoder Shared.Msg.EventType
 decodeEventType =
     Json.Decode.field "type" Json.Decode.string
@@ -125,13 +118,35 @@ decodeEventType =
                         Json.Decode.field "data" decodeLineData
                             |> Json.Decode.map Shared.Msg.Line
 
+                    "choices" ->
+                        Json.Decode.field "data" decodeChoiceData
+                            |> Json.Decode.map Shared.Msg.Choices
+
                     _ ->
                         Json.Decode.fail ("Unknown event type: " ++ type_)
             )
 
 
+decodeLineData : Json.Decode.Decoder Shared.Msg.LineData
+decodeLineData =
+    Json.Decode.map2 Shared.Msg.LineData
+        (Json.Decode.field "text" Json.Decode.string)
+        (Json.Decode.field "color" Json.Decode.string)
 
--- what I actually want is () -> Sub EventType
+
+decodeChoiceData : Json.Decode.Decoder Shared.Msg.ChoiceData
+decodeChoiceData =
+    Json.Decode.field "choices" (Json.Decode.list decodeChoice)
+
+
+decodeChoice : Json.Decode.Decoder Shared.Msg.Choice
+decodeChoice =
+    Json.Decode.map2 Shared.Msg.Choice
+        (Json.Decode.field "key" Json.Decode.string)
+        (Json.Decode.field "text" Json.Decode.string)
+
+
+
 -- ROUTING
 
 

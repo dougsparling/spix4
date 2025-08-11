@@ -1,9 +1,21 @@
+const websocketUrl = `${window.location.protocol === 'https:' ? 'wss' : 'ws'}://${window.location.hostname}:3000`;
+let websocket = null;
+let reconnectHandler = null;
+
 export const onReady = ({ app, env }) => {
 
     if (app.ports && app.ports.outgoing && app.ports.incoming) {
         // Elm -> JS
         app.ports.outgoing.subscribe(({ tag, data }) => {
-            // TODO write up to websocket... somehow?
+            switch(tag) {
+                case 'wsSendLine':
+                    if (websocket !== null) {
+                        websocket.send(data);
+                    }
+                default:
+                    console.log("unknown outgoing message: ", tag, data)
+                    
+            }
             console.log(tag, data)
         });
 
@@ -14,11 +26,8 @@ export const onReady = ({ app, env }) => {
     }
 }
 
-const websocketUrl = `${window.location.protocol === 'https:' ? 'wss' : 'ws'}://${window.location.hostname}:3000`;
-
 function connectWebSocket(msgHandler) {
-    const websocket = new WebSocket(websocketUrl);
-    let reconnectHandler = null;
+    websocket = new WebSocket(websocketUrl);
 
     websocket.onopen = () => {
         console.log('WebSocket Connected');

@@ -4,6 +4,8 @@ module Pages.Home_ exposing (Model, Msg, page)
 
 import Effect exposing (Effect, receiveEventType)
 import Html exposing (Html, li)
+import Html.Events exposing (onClick)
+import List exposing (map)
 import Page exposing (Page)
 import Route exposing (Route)
 import Shared exposing (Model)
@@ -27,6 +29,9 @@ update msg model =
         Receive item ->
             ( { events = model.events ++ [ item ] }, Effect.none )
 
+        Choose choice ->
+            ( model, Effect.wsSendLine choice )
+
 
 view : Model -> View Msg
 view model =
@@ -38,7 +43,11 @@ view model =
                         Shared.Msg.Line lineData ->
                             li [] [ Html.text lineData.text ]
 
+                        Shared.Msg.Choices choices ->
+                            li [] (List.map (\choice -> Html.button [ onClick (Choose choice.key) ] [ Html.text choice.text ]) choices)
+
                         Shared.Msg.Blank ->
+                            -- TODO: need to clear the screen, maybe handle in model update
                             li [] [ Html.text "" ]
 
                         Shared.Msg.Unsupported ->
@@ -53,6 +62,7 @@ view model =
 
 type Msg
     = Receive EventType
+    | Choose String
 
 
 page : Shared.Model -> Route () -> Page Model Msg
