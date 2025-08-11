@@ -3,9 +3,9 @@ module Pages.Home_ exposing (Model, Msg, page)
 -- import Shared.Msg
 
 import Effect exposing (Effect, receiveEventType)
-import Html exposing (Html, li)
+import Html exposing (li)
+import Html.Attributes exposing (style)
 import Html.Events exposing (onClick)
-import List exposing (map)
 import Page exposing (Page)
 import Route exposing (Route)
 import Shared exposing (Model)
@@ -68,7 +68,16 @@ view model =
                 (\event ->
                     case event of
                         Shared.Msg.Line lineData ->
-                            li [] [ Html.text lineData.text ]
+                            let
+                                rgb =
+                                    case lineData.color of
+                                        "secondary" ->
+                                            "#666"
+
+                                        _ ->
+                                            "#000"
+                            in
+                            li [ style "color" rgb ] [ Html.text lineData.text ]
 
                         Shared.Msg.Choices choices ->
                             li [] (List.map (\choice -> Html.button [ onClick (Choose choice.key) ] [ Html.text choice.text ]) choices)
@@ -82,7 +91,7 @@ view model =
                 )
                 model.events
     in
-    { title = "Work god damn you"
+    { title = "Legend of the Evil Spix 4"
     , body = items
     }
 
