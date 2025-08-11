@@ -16,17 +16,21 @@ type Msg
 
 
 type EventType
-    = Line LineData
-    | Choices ChoiceData
+    = Unsupported
+      -- output
+    | Line LineData
     | Dialogue DialogueData
+      -- input
+    | Choices ChoiceData
     | Prompt PromptData
+      -- pacing
     | Blank
-    | Unsupported
+    | Pause
 
 
 type alias LineData =
     { text : String
-    , color : String
+    , color : Maybe String
     }
 
 

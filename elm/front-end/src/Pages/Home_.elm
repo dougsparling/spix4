@@ -44,6 +44,23 @@ update msg model =
                 _ ->
                     ( { model | events = commitPrompt model.events model.prompt, prompt = "" }, Effect.wsSendLine model.prompt )
 
+        Continue ->
+            ( { model
+                | events =
+                    List.filter
+                        (\e ->
+                            case e of
+                                Pause ->
+                                    False
+
+                                _ ->
+                                    True
+                        )
+                        model.events
+              }
+            , Effect.none
+            )
+
 
 commitChoice : List EventType -> String -> List EventType
 commitChoice before choice =
@@ -63,7 +80,7 @@ commitChoice before choice =
                                 )
                                 ""
                                 choices
-                        , color = "secondary"
+                        , color = Just "secondary"
                         }
 
                 _ ->
@@ -80,7 +97,7 @@ commitPrompt before text =
                 Shared.Msg.Prompt prompt ->
                     Line
                         { text = prompt.label ++ ": " ++ text
-                        , color = "secondary"
+                        , color = Just "secondary"
                         }
 
                 _ ->
@@ -100,7 +117,7 @@ view model =
                             let
                                 rgb =
                                     case lineData.color of
-                                        "secondary" ->
+                                        Just "secondary" ->
                                             "#666"
 
                                         _ ->
@@ -127,6 +144,13 @@ view model =
                             -- TODO: need to clear the screen, maybe handle in model update
                             li [] [ Html.text "" ]
 
+                        Shared.Msg.Pause ->
+                            li []
+                                [ Html.button
+                                    [ onClick Continue ]
+                                    [ Html.text "Continue" ]
+                                ]
+
                         Shared.Msg.Unsupported ->
                             li [] [ Html.text "TODO: unsupported" ]
                 )
@@ -142,6 +166,7 @@ type Msg
     | Choose String
     | UpdatePrompt String
     | CommitPrompt
+    | Continue
 
 
 page : Shared.Model -> Route () -> Page Model Msg
