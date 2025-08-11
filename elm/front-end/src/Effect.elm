@@ -126,6 +126,10 @@ decodeEventType =
                         Json.Decode.field "data" decodeDialogueData
                             |> Json.Decode.map Shared.Msg.Dialogue
 
+                    "prompt" ->
+                        Json.Decode.field "data" decodePromptData
+                            |> Json.Decode.map Shared.Msg.Prompt
+
                     _ ->
                         Json.Decode.fail ("Unknown event type: " ++ type_)
             )
@@ -148,6 +152,12 @@ decodeDialogueData =
     Json.Decode.map2 Shared.Msg.DialogueData
         (Json.Decode.field "name" Json.Decode.string)
         (Json.Decode.field "text" Json.Decode.string)
+
+
+decodePromptData : Json.Decode.Decoder Shared.Msg.PromptData
+decodePromptData =
+    Json.Decode.map Shared.Msg.PromptData
+        (Json.Decode.field "label" Json.Decode.string)
 
 
 decodeChoice : Json.Decode.Decoder Shared.Msg.Choice

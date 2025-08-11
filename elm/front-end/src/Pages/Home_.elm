@@ -4,8 +4,8 @@ module Pages.Home_ exposing (Model, Msg, page)
 
 import Effect exposing (Effect, receiveEventType)
 import Html exposing (li)
-import Html.Attributes exposing (style)
-import Html.Events exposing (onClick)
+import Html.Attributes exposing (style, value)
+import Html.Events exposing (onClick, onInput)
 import Page exposing (Page)
 import Route exposing (Route)
 import Shared exposing (Model)
@@ -14,23 +14,35 @@ import View exposing (View)
 
 
 type alias Model =
-    { events : List EventType }
+    { events : List EventType, prompt : String }
 
 
 init : Shared.Model -> ( Model, Effect Msg )
 init sharedModel =
     Debug.log "init called with" sharedModel
-        |> (\_ -> ( Model [], Effect.none ))
+        |> (\_ -> ( Model [] "", Effect.none ))
 
 
 update : Msg -> Model -> ( Model, Effect Msg )
 update msg model =
     case msg of
         Receive item ->
-            ( { events = model.events ++ [ item ] }, Effect.none )
+            ( { model | events = model.events ++ [ item ] }, Effect.none )
 
         Choose choice ->
-            ( { events = commitChoice model.events choice }, Effect.wsSendLine choice )
+            ( { model | events = commitChoice model.events choice }, Effect.wsSendLine choice )
+
+        UpdatePrompt text ->
+            ( { model | prompt = text }, Effect.none )
+
+        CommitPrompt ->
+            case model.prompt of
+                -- ignore commit on empty input
+                "" ->
+                    ( model, Effect.none )
+
+                _ ->
+                    ( { model | events = commitPrompt model.events model.prompt, prompt = "" }, Effect.wsSendLine model.prompt )
 
 
 commitChoice : List EventType -> String -> List EventType
@@ -51,6 +63,23 @@ commitChoice before choice =
                                 )
                                 ""
                                 choices
+                        , color = "secondary"
+                        }
+
+                _ ->
+                    event
+        )
+        before
+
+
+commitPrompt : List EventType -> String -> List EventType
+commitPrompt before text =
+    List.map
+        (\event ->
+            case event of
+                Shared.Msg.Prompt prompt ->
+                    Line
+                        { text = prompt.label ++ ": " ++ text
                         , color = "secondary"
                         }
 
@@ -85,6 +114,15 @@ view model =
                         Shared.Msg.Dialogue dialogue ->
                             li [] [ Html.text ("" ++ dialogue.name ++ ": " ++ dialogue.text) ]
 
+                        Shared.Msg.Prompt prompt ->
+                            li []
+                                [ Html.text (prompt.label ++ ": ")
+                                , Html.input [ value model.prompt, onInput UpdatePrompt ] []
+                                , Html.button
+                                    [ onClick CommitPrompt ]
+                                    [ Html.text "Done" ]
+                                ]
+
                         Shared.Msg.Blank ->
                             -- TODO: need to clear the screen, maybe handle in model update
                             li [] [ Html.text "" ]
@@ -102,6 +140,8 @@ view model =
 type Msg
     = Receive EventType
     | Choose String
+    | UpdatePrompt String
+    | CommitPrompt
 
 
 page : Shared.Model -> Route () -> Page Model Msg

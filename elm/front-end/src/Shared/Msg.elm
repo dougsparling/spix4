@@ -19,6 +19,7 @@ type EventType
     = Line LineData
     | Choices ChoiceData
     | Dialogue DialogueData
+    | Prompt PromptData
     | Blank
     | Unsupported
 
@@ -32,6 +33,11 @@ type alias LineData =
 type alias DialogueData =
     { name : String
     , text : String
+    }
+
+
+type alias PromptData =
+    { label : String
     }
 
 
