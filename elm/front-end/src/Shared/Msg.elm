@@ -18,6 +18,7 @@ type Msg
 type EventType
     = Line LineData
     | Blank
+    | Unsupported
 
 
 type alias LineData =

@@ -6,7 +6,7 @@ port module Effect exposing
     , pushRoutePath, replaceRoutePath
     , loadExternalUrl, back
     , map, toCmd
-    , wsSendLine
+    , receiveEventType, wsSendLine
     )
 
 {-|
@@ -25,7 +25,9 @@ port module Effect exposing
 -}
 
 import Browser.Navigation
+import Debug
 import Dict exposing (Dict)
+import Json.Decode
 import Json.Encode
 import Route exposing (Route)
 import Route.Path
@@ -86,6 +88,50 @@ sendMsg msg =
 
 
 
+-- PORTS
+
+
+port incoming : (String -> msg) -> Sub msg
+
+
+receiveEventType : Sub Shared.Msg.EventType
+receiveEventType =
+    incoming
+        (\str ->
+            case Json.Decode.decodeString decodeEventType str of
+                Ok event ->
+                    event
+
+                Err err ->
+                    Debug.log "Failed to decode event" err
+                        |> (\_ -> Shared.Msg.Unsupported)
+        )
+
+
+decodeLineData : Json.Decode.Decoder Shared.Msg.LineData
+decodeLineData =
+    Json.Decode.map2 Shared.Msg.LineData
+        (Json.Decode.field "text" Json.Decode.string)
+        (Json.Decode.field "color" Json.Decode.string)
+
+
+decodeEventType : Json.Decode.Decoder Shared.Msg.EventType
+decodeEventType =
+    Json.Decode.field "type" Json.Decode.string
+        |> Json.Decode.andThen
+            (\type_ ->
+                case type_ of
+                    "line" ->
+                        Json.Decode.field "data" decodeLineData
+                            |> Json.Decode.map Shared.Msg.Line
+
+                    _ ->
+                        Json.Decode.fail ("Unknown event type: " ++ type_)
+            )
+
+
+
+-- what I actually want is () -> Sub EventType
 -- ROUTING
 
 

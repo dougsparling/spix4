@@ -1,29 +1,31 @@
 module Pages.Home_ exposing (Model, Msg, page)
 
-import Effect exposing (Effect)
+-- import Shared.Msg
+
+import Effect exposing (Effect, receiveEventType)
 import Html exposing (Html, li)
 import Page exposing (Page)
 import Route exposing (Route)
 import Shared exposing (Model)
-import Shared.Msg
+import Shared.Msg exposing (EventType(..))
 import View exposing (View)
 
 
 type alias Model =
-    Shared.Model
+    { events : List EventType }
 
 
 init : Shared.Model -> ( Model, Effect Msg )
 init sharedModel =
     Debug.log "init called with" sharedModel
-        |> (\_ -> ( sharedModel, Effect.none ))
+        |> (\_ -> ( Model [], Effect.none ))
 
 
 update : Msg -> Model -> ( Model, Effect Msg )
 update msg model =
     case msg of
         Receive item ->
-            ( model, Effect.none )
+            ( { events = model.events ++ [ item ] }, Effect.none )
 
 
 view : Model -> View Msg
@@ -38,6 +40,9 @@ view model =
 
                         Shared.Msg.Blank ->
                             li [] [ Html.text "" ]
+
+                        Shared.Msg.Unsupported ->
+                            li [] [ Html.text "TODO: unsupported" ]
                 )
                 model.events
     in
@@ -47,7 +52,7 @@ view model =
 
 
 type Msg
-    = Receive String
+    = Receive EventType
 
 
 page : Shared.Model -> Route () -> Page Model Msg
@@ -58,6 +63,6 @@ page sharedModel _ =
                     { init = \_ -> init sharedModel
                     , update = update
                     , view = view
-                    , subscriptions = \_ -> Sub.none
+                    , subscriptions = \_ -> Sub.map Receive receiveEventType
                     }
            )

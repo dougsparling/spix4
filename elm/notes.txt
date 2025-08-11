@@ -44,7 +44,9 @@ Elm Land:
     https://elm.land/concepts/components.html#defining-the-component-1
 - hot reload nice but flaky if you rapid fire it
 - `elm-land customize` is basically just a giant copy+paste? how hard is it to just build an extensible API
-- 
+- pages, on load, provide a list of subscriptions
+  - can define ports w/ incoming msgs and import and supply them
+  - interop continues running, but pages subscribe and unsubscribe as the user navigates (?)
 
 Elm UI:
 - layout management (no html or css... hmm)

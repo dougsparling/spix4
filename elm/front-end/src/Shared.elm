@@ -1,4 +1,4 @@
-port module Shared exposing
+module Shared exposing
     ( Flags, decoder
     , Model, Msg
     , init, update, subscriptions
@@ -12,7 +12,6 @@ port module Shared exposing
 
 -}
 
-import Debug
 import Effect exposing (Effect)
 import Json.Decode
 import Route exposing (Route)
@@ -73,49 +72,9 @@ update route msg model =
 
 
 
--- PORTS
--- TODO: elm-land says put all ports in Effect.elm, but I need it to update
--- the shared model. so which is it?
-
-
-port incoming : (String -> msg) -> Sub msg
-
-
-decodeLineData : Json.Decode.Decoder LineData
-decodeLineData =
-    Json.Decode.map2 LineData
-        (Json.Decode.field "text" Json.Decode.string)
-        (Json.Decode.field "color" Json.Decode.string)
-
-
-decodeEventType : Json.Decode.Decoder EventType
-decodeEventType =
-    Json.Decode.field "type" Json.Decode.string
-        |> Json.Decode.andThen
-            (\type_ ->
-                case type_ of
-                    "line" ->
-                        Json.Decode.field "data" decodeLineData
-                            |> Json.Decode.map Line
-
-                    _ ->
-                        Json.Decode.fail ("Unknown event type: " ++ type_)
-            )
-
-
-
 -- SUBSCRIPTIONS
 
 
 subscriptions : Route () -> Model -> Sub Msg
 subscriptions route model =
-    incoming
-        (\str ->
-            case Json.Decode.decodeString decodeEventType str of
-                Ok event ->
-                    Event event
-
-                Err err ->
-                    Debug.log "Failed to decode event" err
-                        |> (\_ -> NoOp)
-        )
+    Sub.none
